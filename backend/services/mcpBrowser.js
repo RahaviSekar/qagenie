@@ -8,7 +8,7 @@ async function getExecutablePath() {
   const chromiumMin = require("@sparticuz/chromium-min");
   return chromiumMin.executablePath(
     process.env.SPARTICUZ_CHROMIUM_URL ||
-    "https://github.com/Sparticuz/chromium/releases/download/v124.0.0/chromium-v124.0.0-pack.tar"
+    "https://github.com/Sparticuz/chromium/releases/download/v131.0.0/chromium-v131.0.0-pack.tar"
   );
 }
 
