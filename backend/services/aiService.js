@@ -2,7 +2,7 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 const { log } = require("./logEmitter");
 const { rewriteExampleComToBase, toDisplayBase } = require("./flowBaseUrl");
 const { buildFlowContextBlock } = require("./flowStepParser");
-const { stripAiPlaywrightCode } = require("./flowScriptSanitizer");
+const { stripAiPlaywrightCode, sanitizeGeneratedUrlScanScript } = require("./flowScriptSanitizer");
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -223,13 +223,23 @@ Write a complete CommonJS Playwright file:
 2. One test() per scenario; titles must match scenario names (include POS:/NEG: prefixes if given).
 3. Use robust locators (getByRole + /i regex), password gates via input[type="password"], long timeouts for slow pages (45000–120000ms).
 4. Each test is self-contained (own page.goto from ${displayBase} as needed).
-5. Return ONLY raw JavaScript, no markdown fences.`;
+5. Add a small helper in the file to detect anti-bot / interstitial pages (examples: URL contains '/sorry', text mentions 'unusual traffic', 'verify you are human', 'captcha').
+  - If detected, call test.skip(true, 'Bot protection/interstitial page detected').
+6. Prefer resilient assertions over brittle ones:
+  - Do NOT assert exact domains/subdomains unless critical.
+  - Accept equivalent URLs and redirects (e.g., images endpoints, workspace/product pages, locale variants, trailing slashes).
+  - Avoid asserting specific search result titles/snippets on public search engines.
+  - Assert stable outcomes such as: navigation succeeded, expected section/form/control is visible, query appears in URL or input value, no browser error page.
+7. When scenario text suggests exact URL patterns, implement as regex that allows common variants.
+8. Keep tests deterministic and avoid flaky waits; use Playwright expect polling and visible-state checks.
+9. Return ONLY raw JavaScript, no markdown fences.`;
 
   const result = await generateContentWithRetry(prompt, "URL scan Playwright suite");
   let code = stripAiPlaywrightCode(stripJsonFences(result.response.text().trim()));
   if (!/\brequire\s*\(\s*['"]@playwright\/test['"]\s*\)/.test(code)) {
     code = `const { test, expect } = require('@playwright/test');\n\n${code}`;
   }
+  code = sanitizeGeneratedUrlScanScript(code, displayBase);
   return rewriteExampleComToBase(code, displayBase);
 }
 

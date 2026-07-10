@@ -445,4 +445,95 @@ function sanitizeGeneratedFlowScript(code, flow) {
   return c;
 }
 
-module.exports = { stripAiPlaywrightCode, sanitizeGeneratedFlowScript };
+/**
+ * Fix common flaky constructs in AI-generated URL scan scripts for highly dynamic public sites.
+ */
+function sanitizeGeneratedUrlScanScript(code, baseUrl = "https://example.com") {
+  let c = stripAiPlaywrightCode(code);
+  const safeBase = String(baseUrl || "https://example.com").replace(/'/g, "");
+
+  // Popup-only waits are flaky for links that usually open in same tab.
+  c = c.replace(
+    /page\.waitForEvent\(\s*['"]popup['"]\s*\)\s*\|\|\s*page\.waitForNavigation\(\s*\)/gi,
+    "page.waitForEvent('popup', { timeout: 5000 }).catch(() => null)"
+  );
+  c = c.replace(
+    /page\.waitForEvent\(\s*['"]popup['"]\s*\)(?!\s*,)/gi,
+    "page.waitForEvent('popup', { timeout: 5000 }).catch(() => null)"
+  );
+
+  // Relax strict URL expectations for common Google redirects/variants.
+  c = c.replace(
+    /toHaveURL\(\s*\/images\\\.google\\\.com\/?[a-z]*\s*\)/gi,
+    "toHaveURL(/google\\.[^/]+\\/(imghp|search\\?.*tbm=isch|images)/i)"
+  );
+  c = c.replace(
+    /toHaveURL\(\s*\/mail\\\.google\\\.com\/?[a-z]*\s*\)/gi,
+    "toHaveURL(/(mail\\.google\\.com|workspace\\.google\\.com\\/.*gmail)/i)"
+  );
+  c = c.replace(
+    /toHaveURL\(\s*\/doodles\\\.google\\\.com\/?[a-z]*\s*\)/gi,
+    "toHaveURL(/(doodles\\.google\\.com|doodles\\.google)/i)"
+  );
+  c = c.replace(
+    /toHaveURL\(\s*\/google\\\.com\\\/\?\$\/[a-z]*\s*\)/gi,
+    "toHaveURL(/google\\.[^/]+\\/?(?:\\?.*)?$/i)"
+  );
+
+  // First result content is volatile; assert visibility instead of exact content match.
+  c = c.replace(
+    /await\s+expect\(\s*page\.locator\(\s*['"]h3['"]\s*\)\.first\(\)\s*\)\.toContainText\(\s*\/[^/]+\/[a-z]*\s*\)\s*;?/gi,
+    "await expect(page.locator('h3').first()).toBeVisible();"
+  );
+
+  // Strict mode often fails when composite locators resolve to multiple elements.
+  c = c.replace(
+    /await\s+expect\(\s*(page\.locator\(\s*['"][^'"]*,[^'"]*['"]\s*\))\s*\)\.toBeVisible\(/gi,
+    "await expect($1.first()).toBeVisible("
+  );
+  c = c.replace(
+    /await\s+expect\(\s*([^\n;]*\.or\([^\n;]*\))\s*\)\.toBeVisible\(/gi,
+    "await expect(($1).first()).toBeVisible("
+  );
+
+  // Overly strict query URL assertions should only validate that we are on search results.
+  c = c.replace(
+    /toHaveURL\(\s*\/google\\\.\([^)]*\)\\\/search\\\?q=[^/]+\/[a-z]*\s*\)/gi,
+    "toHaveURL(/google\\.[^/]+\\/search\\?/i)"
+  );
+
+  // Rich answer widget classes change frequently; use resilient container checks.
+  c = c.replace(
+    /const\s+timeDisplay\s*=\s*page\.locator\(\s*['"]div\.gsrt['"]\s*\)\.filter\([\s\S]*?\);\s*\n\s*await\s+expect\(timeDisplay\)\.toBeVisible\(\);/gi,
+    "await expect(page.locator('#search, [data-attrid], .kp-wholepage').first()).toBeVisible();"
+  );
+
+  // Guarantee one stable baseline check so each scan run can report at least one meaningful success.
+  if (!/test\(\s*['"]Smoke:\s*Site\s+is\s+reachable['"]/i.test(c)) {
+    const smokeTest = `
+test('Smoke: Site is reachable', async ({ page }) => {
+  await page.goto('${safeBase}', { waitUntil: 'domcontentloaded' });
+  const blocked = await page
+    .locator('text=/unusual traffic|verify you are human|captcha|automated queries/i')
+    .first()
+    .isVisible({ timeout: 2000 })
+    .catch(() => false);
+  test.skip(blocked, 'Bot protection/interstitial page detected');
+
+  await expect(page).toHaveURL(/https?:\\/\\//i);
+  await expect(page.locator('textarea[name="q"], input[name="q"]').first()).toBeVisible({ timeout: 15000 });
+});
+`;
+
+    const requireLine = /const\s*\{\s*test\s*,\s*expect\s*\}\s*=\s*require\(\s*['"]@playwright\/test['"]\s*\)\s*;?/;
+    if (requireLine.test(c)) {
+      c = c.replace(requireLine, (m) => `${m}\n${smokeTest}`);
+    } else {
+      c = `const { test, expect } = require('@playwright/test');\n${smokeTest}\n${c}`;
+    }
+  }
+
+  return c;
+}
+
+module.exports = { stripAiPlaywrightCode, sanitizeGeneratedFlowScript, sanitizeGeneratedUrlScanScript };

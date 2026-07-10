@@ -24,8 +24,8 @@ function wrapPlaywrightSpec(flowName, code) {
   if (!hasTestFn) {
     body = `test(${JSON.stringify(flowName)}, async ({ page }) => {\n${body}\n});`;
   }
-  if (!/\brequire\s*\(\s*['"]playwright-core\/lib\/test['"]\s*\)/.test(body)) {
-    body = `const { test, expect } = require('playwright-core/lib/test');\n${body}`;
+  if (!/\brequire\s*\(\s*['"]@playwright\/test['"]\s*\)/.test(body)) {
+    body = `const { test, expect } = require('@playwright/test');\n${body}`;
   }
   return body;
 }
@@ -45,7 +45,7 @@ function combineHappyAndNegative(flowLabel, happyCode, negativeCode) {
     h = h.replace(/\btest\s*\(\s*['"]([^'"]*)['"]\s*,/, `test(${JSON.stringify(happyTitle)},`);
   }
   let n = stripLeadingPlaywrightRequire(stripPlaywrightImports(stripAiPlaywrightCode(negativeCode || "")));
-  const body = `const { test, expect } = require('playwright-core/lib/test');\n\n${h}\n\n${n}\n`;
+  const body = `const { test, expect } = require('@playwright/test');\n\n${h}\n\n${n}\n`;
   return body;
 }
 

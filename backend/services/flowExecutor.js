@@ -18,14 +18,17 @@ function classifyTestTitle(title) {
 }
 
 function buildReportFromTestRows(testRows, includeScenarioTests) {
-  const cases = (testRows || []).map((row) => ({
-    kind: classifyTestTitle(row.title),
-    title: row.title || "Unnamed test",
-    passed: row.status === "passed" || row.status === "skipped",
-    durationMs: row.durationMs ?? null,
-    errorMessage: row.errorMessage || null,
-    plainSummary: row.passed ? null : humanizePlaywrightError(row.errorMessage),
-  }));
+  const cases = (testRows || []).map((row) => {
+    const passed = row.status === "passed" || row.status === "skipped";
+    return {
+      kind: classifyTestTitle(row.title),
+      title: row.title || "Unnamed test",
+      passed,
+      durationMs: row.durationMs ?? null,
+      errorMessage: row.errorMessage || null,
+      plainSummary: passed ? null : humanizePlaywrightError(row.errorMessage),
+    };
+  });
 
   const happy =
     cases.find((c) => /happy\s*path/i.test(c.title)) || cases.find((c) => c.kind === "happy_path");

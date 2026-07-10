@@ -9,6 +9,30 @@ const {
 
 const projectRoot = path.join(__dirname, "..");
 
+async function buildPlaywrightEnv() {
+  const env = { ...process.env };
+  const isProduction = String(process.env.NODE_ENV || "").toLowerCase() === "production";
+
+  // In production (e.g. Render), use Sparticuz Chromium when no explicit path is provided.
+  if (isProduction && !env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) {
+    try {
+      const chromiumMin = require("@sparticuz/chromium-min");
+      const executablePath = await chromiumMin.executablePath(
+        process.env.SPARTICUZ_CHROMIUM_URL ||
+          "https://github.com/Sparticuz/chromium/releases/download/v124.0.0/chromium-v124.0.0-pack.tar",
+      );
+      if (executablePath) {
+        env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = executablePath;
+        log(`Playwright: using Sparticuz Chromium at ${executablePath}`, "info");
+      }
+    } catch (e) {
+      log(`Playwright: could not resolve Sparticuz Chromium (${e.message || e})`, "error");
+    }
+  }
+
+  return env;
+}
+
 /** Passed to Playwright as --timeout (per-test, ms). */
 function getTestTimeoutMs() {
   const n = Number(process.env.PLAYWRIGHT_TEST_TIMEOUT_MS);
@@ -117,15 +141,69 @@ function runPlaywrightSpec(specPath, opts = {}) {
       `--max-failures=${maxFailures}`,
     ];
 
-    const proc = spawn(cmd, args, {
-      cwd: projectRoot,
-      shell: true,
-      windowsHide: true,
-      env: {
-        ...process.env,
-        PLAYWRIGHT_BROWSERS_PATH: "0",
-      },
-    });
+    let proc;
+
+    const launch = async () => {
+      const env = await buildPlaywrightEnv();
+      proc = spawn(cmd, args, {
+        cwd: projectRoot,
+        shell: true,
+        windowsHide: true,
+        env,
+      });
+
+      proc.stdout.on("data", (d) => {
+        const t = d.toString();
+        outChunks.push(t);
+        forwardQaGenieLines(t);
+        if (!jsonReport) log(t.trimEnd(), "info");
+      });
+      proc.stderr.on("data", (d) => {
+        const t = d.toString();
+        errChunks.push(t);
+        forwardQaGenieLines(t);
+        if (!jsonReport) log(t.trimEnd(), "error");
+      });
+      proc.on("close", (code) => {
+        const stdout = outChunks.join("");
+        const stderr = errChunks.join("");
+        const combined = stderr + stdout;
+        let testRows = null;
+        if (jsonReport) {
+          const parsed =
+            tryParsePlaywrightJsonReport(stdout) || tryParsePlaywrightJsonReport(combined);
+          testRows = extractTestsFromPlaywrightJson(parsed);
+          if (testRows && testRows.length) {
+            for (const row of testRows) {
+              const ok = row.status === "passed" || row.status === "skipped";
+              log(`${ok ? "✓" : "✘"} ${row.title}`, ok ? "success" : "error");
+            }
+          } else {
+            log(
+              "Playwright JSON report could not be parsed; see combined output.",
+              "error",
+            );
+          }
+        }
+        done({
+          passed: code === 0,
+          exitCode: code,
+          output: combined,
+          timedOut: false,
+          testRows,
+        });
+      });
+      proc.on("error", (err) => {
+        done({
+          passed: false,
+          exitCode: -1,
+          output:
+            errChunks.join("") + outChunks.join("") + String(err.message || err),
+          timedOut: false,
+          testRows: null,
+        });
+      });
+    };
 
     timer = setTimeout(() => {
       log(
@@ -133,9 +211,9 @@ function runPlaywrightSpec(specPath, opts = {}) {
         "error",
       );
       try {
-        proc.kill("SIGTERM");
+        if (proc) proc.kill("SIGTERM");
       } catch (_) {}
-      setTimeout(() => killProcessTree(proc.pid), 2000);
+      setTimeout(() => killProcessTree(proc && proc.pid), 2000);
       done({
         passed: false,
         exitCode: 124,
@@ -158,52 +236,11 @@ function runPlaywrightSpec(specPath, opts = {}) {
       }
     };
 
-    proc.stdout.on("data", (d) => {
-      const t = d.toString();
-      outChunks.push(t);
-      forwardQaGenieLines(t);
-      if (!jsonReport) log(t.trimEnd(), "info");
-    });
-    proc.stderr.on("data", (d) => {
-      const t = d.toString();
-      errChunks.push(t);
-      forwardQaGenieLines(t);
-      if (!jsonReport) log(t.trimEnd(), "error");
-    });
-    proc.on("close", (code) => {
-      const stdout = outChunks.join("");
-      const stderr = errChunks.join("");
-      const combined = stderr + stdout;
-      let testRows = null;
-      if (jsonReport) {
-        const parsed = tryParsePlaywrightJsonReport(stdout);
-        testRows = extractTestsFromPlaywrightJson(parsed);
-        if (testRows && testRows.length) {
-          for (const row of testRows) {
-            const ok = row.status === "passed" || row.status === "skipped";
-            log(`${ok ? "✓" : "✘"} ${row.title}`, ok ? "success" : "error");
-          }
-        } else {
-          log(
-            "Playwright JSON report could not be parsed; see combined output.",
-            "error",
-          );
-        }
-      }
-      done({
-        passed: code === 0,
-        exitCode: code,
-        output: combined,
-        timedOut: false,
-        testRows,
-      });
-    });
-    proc.on("error", (err) => {
+    launch().catch((err) => {
       done({
         passed: false,
         exitCode: -1,
-        output:
-          errChunks.join("") + outChunks.join("") + String(err.message || err),
+        output: String(err && (err.stack || err.message || err) || "Failed to launch Playwright"),
         timedOut: false,
         testRows: null,
       });

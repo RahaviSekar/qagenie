@@ -71,6 +71,7 @@ async function runUrlScanE2E(url) {
 
     log("URL scan phase 4 — run Playwright E2E suite", "step");
     const run = await host.callTool("playwright_run_spec", { specPath: gen.specPath });
+    log(`DEBUG run.report: ${JSON.stringify(run.report)}`, "info");
 
     const results = (run.report?.cases || []).map((c) => ({
       testId: c.title,

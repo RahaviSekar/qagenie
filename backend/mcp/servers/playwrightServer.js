@@ -91,7 +91,34 @@ function createPlaywrightTools() {
           testCount,
           testTimeoutMs: testTimeoutMs || undefined,
         });
-        const report = buildReportFromTestRows(run.testRows, true);
+        let report = buildReportFromTestRows(run.testRows, true);
+        if (!report.cases.length && !run.passed) {
+          report = {
+            summary: {
+              total: 1,
+              passedCount: 0,
+              failedCount: 1,
+              happyPassed: false,
+              negativePassed: 0,
+              negativeFailed: 0,
+              negativeTotal: 0,
+              positivePassed: 0,
+              positiveFailed: 0,
+              positiveTotal: 0,
+              includeNegativeTests: true,
+            },
+            cases: [
+              {
+                kind: "happy_path",
+                title: "Playwright run",
+                passed: false,
+                durationMs: null,
+                errorMessage: (run.output || "Playwright run failed").slice(0, 500),
+                plainSummary: null,
+              },
+            ],
+          };
+        }
         return {
           ok: run.passed,
           exitCode: run.exitCode,

@@ -1,6 +1,685 @@
 {
   "runs": [
     {
+      "id": "run-33f9fda8-a219-4898-bfc8-f2b48b0ffe4d",
+      "timestamp": "2026-07-10T09:21:21.429Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [
+        {
+          "testId": "Smoke: Site is reachable",
+          "name": "Smoke: Site is reachable",
+          "passed": true,
+          "error": null,
+          "duration": 1338,
+          "screenshot": null
+        },
+        {
+          "testId": "E2E: Basic search functionality",
+          "name": "E2E: Basic search functionality",
+          "passed": false,
+          "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: /Search|Search or type a URL/i })\u001b[22m\n",
+          "duration": 31408,
+          "screenshot": null
+        },
+        {
+          "testId": "E2E: Navigate to Google Images",
+          "name": "E2E: Navigate to Google Images",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('textbox', { name: /Search images|Search/i })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('textbox', { name: /Search images|Search/i })\u001b[22m\n",
+          "duration": 6361,
+          "screenshot": null
+        },
+        {
+          "testId": "E2E: Change interface language to Hindi",
+          "name": "E2E: Change interface language to Hindi",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/hl=hi/i\u001b[39m\nReceived string:  \u001b[31m\"https://www.google.com/\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    13 × unexpected value \"https://www.google.com/\"\u001b[22m\n",
+          "duration": 7126,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: I'm Feeling Lucky search",
+          "name": "POS: I'm Feeling Lucky search",
+          "passed": false,
+          "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: /Search|Search or type a URL/i })\u001b[22m\n",
+          "duration": 31509,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search with special characters and long query",
+          "name": "POS: Search with special characters and long query",
+          "passed": false,
+          "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: /Search|Search or type a URL/i })\u001b[22m\n",
+          "duration": 31117,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Access search settings",
+          "name": "POS: Access search settings",
+          "passed": false,
+          "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Settings' })\u001b[22m\n",
+          "duration": 31079,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Attempt search with empty query",
+          "name": "NEG: Attempt search with empty query",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('textbox', { name: /Search|Search or type a URL/i })\nExpected: \u001b[32m\"\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('textbox', { name: /Search|Search or type a URL/i })\u001b[22m\n",
+          "duration": 6121,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Search for a query with no expected results",
+          "name": "NEG: Search for a query with no expected results",
+          "passed": false,
+          "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: /Search|Search or type a URL/i })\u001b[22m\n",
+          "duration": 31175,
+          "screenshot": null
+        }
+      ],
+      "flowResults": [],
+      "summary": {
+        "total": 9,
+        "passed": 1,
+        "failed": 8,
+        "duration": 177234
+      }
+    },
+    {
+      "id": "run-c8fbf86c-1361-4006-bcb9-13212296c481",
+      "timestamp": "2026-07-10T09:12:22.595Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [
+        {
+          "testId": "Critical: Successful Search with Common Query",
+          "name": "Critical: Successful Search with Common Query",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('div[aria-label*=\"Weather\"], div[data-attrid*=\"Weather\"]').or(locator('div[data-wob-di]>span[aria-label*=\"temperature\"]')).or(locator('div[aria-label*=\"Weather\"] span.wob_loc'))\nExpected: visible\nError: strict mode violation: locator('div[aria-label*=\"Weather\"], div[data-attrid*=\"Weather\"]').or(locator('div[data-wob-di]>span[aria-label*=\"temperature\"]')).or(locator('div[aria-label*=\"Weather\"] span.wob_loc')) resolved to 2 elements:\n    1) <div data-vll=\"\" tabindex=\"0\" role=\"button\" class=\"rIRoqf hXY9cf\" data-ved=\"2ahUKEwiC9pye4ceVAxVoPjQIHclnDIsQ-JQHegQIPxAD\" aria-label=\"09/07/2026 - Another hot day - Afternoon Weather Forecast ... by Met Office - UK Weather on YouTube. Play on Google. 4:00\">…</div> aka getByRole('button', { name: '09/07/2026 - Another hot day' })\n    2) <div class=\"F9x6yb\" aria-label=\"09/07/2026 - Another hot day - Afternoon Weather Forecast ..., YouTube, Met Office - UK Weather\">…</div> aka getByLabel('/07/2026 - Another hot day - Afternoon Weather Forecast ..., YouTube, Met')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 45000ms\u001b[22m\n\u001b[2m  - waiting for locator('div[aria-label*=\"Weather\"], div[data-attrid*=\"Weather\"]').or(locator('div[data-wob-di]>span[aria-label*=\"temperature\"]')).or(locator('div[aria-label*=\"Weather\"] span.wob_loc'))\u001b[22m\n\u001b[2m    - waiting for\" https://www.google.com/search?q=weather&sca_esv=a3f54fa87c572282&source=hp&ei=bLZQaui5OoifseMPtYSW6A8&iflsig=ABILxe8AAAAAalDEfFbRO-ir1YOr2OQZ5wb0GXpApfMo&ved=0ahUKEwjon-Cc4ceVAxWIT2wGHTWCBf0Q4dUDCDA&…\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"https://www.google.com/search?q=weather&sca_esv=a3f54fa87c572282&source=hp&ei=bLZQaui5OoifseMPtYSW6A8&iflsig=ABILxe8AAAAAalDEfFbRO-ir1YOr2OQZ5wb0GXpApfMo&ved=0ahUKEwjon-Cc4ceVAxWIT2wGHTWCBf0Q4dUDCDA&…\"\u001b[22m\n",
+          "duration": 4735,
+          "screenshot": null
+        },
+        {
+          "testId": "Critical: Navigate to Gmail",
+          "name": "Critical: Navigate to Gmail",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/accounts\\.google\\.com\\/.+?/i\u001b[39m\nReceived string:  \u001b[31m\"https://workspace.google.com/intl/en-US/gmail/\"\u001b[39m\nTimeout: 45000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 45000ms\u001b[22m\n\u001b[2m    90 × unexpected value \"https://workspace.google.com/intl/en-US/gmail/\"\u001b[22m\n",
+          "duration": 48413,
+          "screenshot": null
+        },
+        {
+          "testId": "Critical: Navigate to Google Store",
+          "name": "Critical: Navigate to Google Store",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: /The Google Store|Shop all|Made by Google/i }).or(locator('div[data-testid=\"hero-carousel-content\"]'))\nExpected: visible\nError: strict mode violation: getByRole('heading', { name: /The Google Store|Shop all|Made by Google/i }).or(locator('div[data-testid=\"hero-carousel-content\"]')) resolved to 2 elements:\n    1) <h2 data-component-name=\"text\" class=\"dmlTCe cvWf9e H2oDqb\">Popular on the Google Store.</h2> aka getByRole('heading', { name: 'Popular on the Google Store.' })\n    2) <h2 data-component-name=\"text\" class=\"JRFzpc UuQGZb dmlTCe cvWf9e H2oDqb\">…</h2> aka getByRole('heading', { name: 'Get news, offers, cart' })\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 45000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /The Google Store|Shop all|Made by Google/i }).or(locator('div[data-testid=\"hero-carousel-content\"]'))\u001b[22m\n",
+          "duration": 6120,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search with Long Query",
+          "name": "POS: Search with Long Query",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#search, #main, [data-async-context=\"query\"]')\nExpected: visible\nError: strict mode violation: locator('#search, #main, [data-async-context=\"query\"]') resolved to 2 elements:\n    1) <div id=\"main\" jsmodel=\" \" class=\"main n48JGd\">…</div> aka locator('#main')\n    2) <div id=\"search\">…</div> aka locator('#search')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 45000ms\u001b[22m\n\u001b[2m  - waiting for locator('#search, #main, [data-async-context=\"query\"]')\u001b[22m\n\u001b[2m    - waiting for\" https://www.google.com/search?q=What+is+the+capital+of+France+and+what+are+some+popular+tourist+attractions+there+and+what+is+the+best+time+to+visit+Paris%3F&sca_esv=a3f54fa87c572282&source=hp&ei=q7Z…\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"https://www.google.com/search?q=What+is+the+capital+of+France+and+what+are+some+popular+tourist+attractions+there+and+what+is+the+best+time+to+visit+Paris%3F&sca_esv=a3f54fa87c572282&source=hp&ei=q7Z…\"\u001b[22m\n",
+          "duration": 4713,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: I'm Feeling Lucky Search",
+          "name": "POS: I'm Feeling Lucky Search",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: /welcome to wikipedia|wikipedia, the free encyclopedia/i }).or(locator('#p-logo'))\nExpected: visible\nTimeout: 45000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 45000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /welcome to wikipedia|wikipedia, the free encyclopedia/i }).or(locator('#p-logo'))\u001b[22m\n",
+          "duration": 49515,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Change Language to Hindi",
+          "name": "POS: Change Language to Hindi",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/google\\.(com|co\\.in|co\\.uk|ca|de|fr|jp)(?:\\/[a-z]{2})?\\/?(?:\\?|&)hl=hi/i\u001b[39m\nReceived string:  \u001b[31m\"https://www.google.com/\"\u001b[39m\nTimeout: 45000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 45000ms\u001b[22m\n\u001b[2m    89 × unexpected value \"https://www.google.com/\"\u001b[22m\n",
+          "duration": 48647,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Search with Only Special Characters",
+          "name": "NEG: Search with Only Special Characters",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/google\\.(com|co\\.in|co\\.uk|ca|de|fr|jp)\\/search\\?q=!!!@#\\$%\\^&\\*\\(\\)/i\u001b[39m\nReceived string:  \u001b[31m\"https://www.google.com/search?q=%21%21%21%40%23%24%25%5E%26*%28%29&sca_esv=a3f54fa87c572282&source=hp&ei=FrdQar3sDuqfseMPjfiU2AU&iflsig=ABILxe8AAAAAalDFJs0KtVDA9NdYbmOz3IrnNFMF5ozc&ved=0ahUKEwi9z7zt4ceVAxXqT2wGHQ08BVsQ4dUDCDA&uact=5&oq=%21%21%21%40%23%24%25%5E%26*%28%29&gs_lp=Egdnd3Mtd2l6IgwhISFAIyQlXiYqKClIHVAAWABwAHgAkAEAmAEAoAEAqgEAuAEDyAEA-AEBmAIAoAIAmAMAkgcAoAcAsgcAuAcAwgcAyAcAgAgB&sclient=gws-wiz&sei=GLdQauq9MMWA0PEP4tDQqQ4\"\u001b[39m\nTimeout: 45000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 45000ms\u001b[22m\n\u001b[2m    4 × unexpected value \"https://www.google.com/search?q=%21%21%21%40%23%24%25%5E%26*%28%29&sca_esv=a3f54fa87c572282&source=hp&ei=FrdQar3sDuqfseMPjfiU2AU&iflsig=ABILxe8AAAAAalDFJs0KtVDA9NdYbmOz3IrnNFMF5ozc&ved=0ahUKEwi9z7zt4ceVAxXqT2wGHQ08BVsQ4dUDCDA&uact=5&oq=%21%21%21%40%23%24%25%5E%26*%28%29&gs_lp=Egdnd3Mtd2l6IgwhISFAIyQlXiYqKClIHVAAWABwAHgAkAEAmAEAoAEAqgEAuAEDyAEA-AEBmAIAoAIAmAMAkgcAoAcAsgcAuAcAwgcAyAcAgAgB&sclient=gws-wiz\"\u001b[22m\n\u001b[2m    - waiting for\" https://www.google.com/search?q=%21%21%21%40%23%24%25%5E%26*%28%29&sca_esv=a3f54fa87c572282&source=hp&ei=FrdQar3sDuqfseMPjfiU2AU&iflsig=ABILxe8AAAAAalDFJs0KtVDA9NdYbmOz3IrnNFMF5ozc&ved=0ahUKEwi9z7zt4…\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"https://www.google.com/search?q=%21%21%21%40%23%24%25%5E%26*%28%29&sca_esv=a3f54fa87c572282&source=hp&ei=FrdQar3sDuqfseMPjfiU2AU&iflsig=ABILxe8AAAAAalDFJs0KtVDA9NdYbmOz3IrnNFMF5ozc&ved=0ahUKEwi9z7zt4…\"\u001b[22m\n\u001b[2m    74 × unexpected value \"https://www.google.com/search?q=%21%21%21%40%23%24%25%5E%26*%28%29&sca_esv=a3f54fa87c572282&source=hp&ei=FrdQar3sDuqfseMPjfiU2AU&iflsig=ABILxe8AAAAAalDFJs0KtVDA9NdYbmOz3IrnNFMF5ozc&ved=0ahUKEwi9z7zt4ceVAxXqT2wGHQ08BVsQ4dUDCDA&uact=5&oq=%21%21%21%40%23%24%25%5E%26*%28%29&gs_lp=Egdnd3Mtd2l6IgwhISFAIyQlXiYqKClIHVAAWABwAHgAkAEAmAEAoAEAqgEAuAEDyAEA-AEBmAIAoAIAmAMAkgcAoAcAsgcAuAcAwgcAyAcAgAgB&sclient=gws-wiz&sei=GLdQauq9MMWA0PEP4tDQqQ4\"\u001b[22m\n",
+          "duration": 48175,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Search with Invalid Search Operator Syntax",
+          "name": "NEG: Search with Invalid Search Operator Syntax",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#search, #main, [data-async-context=\"query\"]')\nExpected: visible\nTimeout: 45000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 45000ms\u001b[22m\n\u001b[2m  - waiting for locator('#search, #main, [data-async-context=\"query\"]')\u001b[22m\n\u001b[2m    - waiting for\" https://www.google.com/search?q=site%3Ainvalid-domain.com+filetype%3Axyz&sca_esv=a3f54fa87c572282&source=hp&ei=R7dQaqqwIf-TseMP9oLsuAk&iflsig=ABILxe8AAAAAalDFV_OlCqRqL6Xg5FQFGLDOV7gSyo3Z&ved=0ahUKEwj…\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dsite%253Ainvalid-domain.com%2Bfiletype%253Axyz%26sca_esv%3Da3f54fa87c572282%26source%3Dhp%26ei%3DR7dQaqqwIf-TseMP9oLsuA…\"\u001b[22m\n",
+          "duration": 48632,
+          "screenshot": null
+        }
+      ],
+      "flowResults": [],
+      "summary": {
+        "total": 8,
+        "passed": 0,
+        "failed": 8,
+        "duration": 258950
+      }
+    },
+    {
+      "id": "run-05eb3399-bae7-46c7-be15-c2fe5a557df9",
+      "timestamp": "2026-07-10T07:43:32.213Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [
+        {
+          "testId": "E2E: Basic text search and navigate to a result",
+          "name": "E2E: Basic text search and navigate to a result",
+          "passed": false,
+          "error": "TimeoutError: page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"popup\"\n=========================== logs ===========================\nwaiting for event \"popup\"\n============================================================",
+          "duration": 32978,
+          "screenshot": null
+        },
+        {
+          "testId": "E2E: Search for a direct answer (rich snippet)",
+          "name": "E2E: Search for a direct answer (rich snippet)",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('div.gsrt').filter({ hasText: /:\\d{2} (AM|PM)/i })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('div.gsrt').filter({ hasText: /:\\d{2} (AM|PM)/i })\u001b[22m\n",
+          "duration": 7844,
+          "screenshot": null
+        },
+        {
+          "testId": "E2E: Access image search and perform a query",
+          "name": "E2E: Access image search and perform a query",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/images\\.google\\.com/\u001b[39m\nReceived string:  \u001b[31m\"https://www.google.com/imghp?hl=en&ogbl\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    13 × unexpected value \"https://www.google.com/imghp?hl=en&ogbl\"\u001b[22m\n",
+          "duration": 6160,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Change interface language and perform a search",
+          "name": "POS: Change interface language and perform a search",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Google खोज' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Google खोज' })\u001b[22m\n",
+          "duration": 6638,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search with complex query including special characters and phrases",
+          "name": "POS: Search with complex query including special characters and phrases",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h3').first()\nExpected pattern: \u001b[32m/github\\.com/i\u001b[39m\nReceived string:  \u001b[31m\"IBM/spring-boot-microservices-on-kubernetes: In this code ...\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h3').first()\u001b[22m\n\u001b[2m    13 × locator resolved to <h3 class=\"LC20lb MBeuO DKV0Md\" id=\"_lKJQaoL_MbOeqtsP07iRsAg_47\">IBM/spring-boot-microservices-on-kubernetes: In t…</h3>\u001b[22m\n\u001b[2m       - unexpected value \"IBM/spring-boot-microservices-on-kubernetes: In this code ...\"\u001b[22m\n",
+          "duration": 7617,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Navigate to the Google Store via homepage link",
+          "name": "POS: Navigate to the Google Store via homepage link",
+          "passed": true,
+          "error": null,
+          "duration": 2282,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Attempt to submit an empty search query",
+          "name": "NEG: Attempt to submit an empty search query",
+          "passed": true,
+          "error": null,
+          "duration": 940,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Search for an extremely obscure term with no expected results",
+          "name": "NEG: Search for an extremely obscure term with no expected results",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#topstuff, #result-stats').filter({ hasText: /no results found|did not match any documents|results for/i })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#topstuff, #result-stats').filter({ hasText: /no results found|did not match any documents|results for/i })\u001b[22m\n",
+          "duration": 7158,
+          "screenshot": null
+        }
+      ],
+      "flowResults": [],
+      "summary": {
+        "total": 8,
+        "passed": 2,
+        "failed": 6,
+        "duration": 71617
+      }
+    },
+    {
+      "id": "run-ec41c1dd-1286-40de-a069-cd10d8c7f6c3",
+      "timestamp": "2026-07-10T07:32:33.674Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [
+        {
+          "testId": "E2E: Successful search for a common query",
+          "name": "E2E: Successful search for a common query",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: /Google Doodles - Wikipedia|Official Google Doodles/i })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: /Google Doodles - Wikipedia|Official Google Doodles/i })\u001b[22m\n",
+          "duration": 7818,
+          "screenshot": null
+        },
+        {
+          "testId": "E2E: Navigate to Gmail from the homepage",
+          "name": "E2E: Navigate to Gmail from the homepage",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/mail\\.google\\.com/i\u001b[39m\nReceived string:  \u001b[31m\"https://workspace.google.com/intl/en-US/gmail/\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 15000ms\u001b[22m\n\u001b[2m    32 × unexpected value \"https://workspace.google.com/intl/en-US/gmail/\"\u001b[22m\n",
+          "duration": 16838,
+          "screenshot": null
+        },
+        {
+          "testId": "E2E: Navigate to Google Images from the homepage",
+          "name": "E2E: Navigate to Google Images from the homepage",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/images\\.google\\.com/i\u001b[39m\nReceived string:  \u001b[31m\"https://www.google.com/imghp?hl=en&ogbl\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 15000ms\u001b[22m\n\u001b[2m    33 × unexpected value \"https://www.google.com/imghp?hl=en&ogbl\"\u001b[22m\n",
+          "duration": 16089,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search with an extended query string",
+          "name": "POS: Search with an extended query string",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('combobox', { name: /search/i })\nExpected: \u001b[32m\"What is the capital of France and how many people live there and what is its main river and what famous landmarks can be found there?\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('combobox', { name: /search/i })\u001b[22m\n\u001b[2m    - waiting for\" https://www.google.com/search?q=What+is+the+capital+of+France+and+how+many+people+live+there+and+what+is+its+main+river+and+what+famous+landmarks+can+be+found+there%3F&sca_esv=a58e26e22b62a0d5&source…\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3DWhat%2Bis%2Bthe%2Bcapital%2Bof%2BFrance%2Band%2Bhow%2Bmany%2Bpeople%2Blive%2Bthere%2Band%2Bwhat%2Bis%2Bits%2Bmain%2Briv…\"\u001b[22m\n",
+          "duration": 6773,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search with queries containing special characters",
+          "name": "POS: Search with queries containing special characters",
+          "passed": true,
+          "error": null,
+          "duration": 3078,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Use 'I'm Feeling Lucky' for direct navigation",
+          "name": "POS: Use 'I'm Feeling Lucky' for direct navigation",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/doodles\\.google\\.com/i\u001b[39m\nReceived string:  \u001b[31m\"https://doodles.google/\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 30000ms\u001b[22m\n\u001b[2m    60 × unexpected value \"https://doodles.google/\"\u001b[22m\n",
+          "duration": 32303,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Change display language to Hindi",
+          "name": "POS: Change display language to Hindi",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /Google खोज/i })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Google खोज/i })\u001b[22m\n",
+          "duration": 6474,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Attempt to search with an empty query",
+          "name": "NEG: Attempt to search with an empty query",
+          "passed": true,
+          "error": null,
+          "duration": 1003,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Search for a highly unlikely or non-existent query",
+          "name": "NEG: Search for a highly unlikely or non-existent query",
+          "passed": false,
+          "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/No results found|Your search did not match any documents/i)\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/No results found|Your search did not match any documents/i)\u001b[22m\n",
+          "duration": 6779,
+          "screenshot": null
+        }
+      ],
+      "flowResults": [],
+      "summary": {
+        "total": 9,
+        "passed": 2,
+        "failed": 7,
+        "duration": 97155
+      }
+    },
+    {
+      "id": "run-15dcdc67-37e9-41b2-bb91-b88956123da9",
+      "timestamp": "2026-07-10T07:22:01.734Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [
+        {
+          "testId": "Critical: Basic successful search and results display",
+          "name": "Critical: Basic successful search and results display",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 2,
+          "screenshot": null
+        },
+        {
+          "testId": "Critical: Navigate to Images search results from a text search",
+          "name": "Critical: Navigate to Images search results from a text search",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 2,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search with multiple keywords to refine results",
+          "name": "POS: Search with multiple keywords to refine results",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 3,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search using 'site:' operator for domain-specific results",
+          "name": "POS: Search using 'site:' operator for domain-specific results",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 2,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search for a definition using 'define:' operator",
+          "name": "POS: Search for a definition using 'define:' operator",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 2,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Attempt to submit an empty search query",
+          "name": "NEG: Attempt to submit an empty search query",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 3,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Search for a very long, nonsensical string",
+          "name": "NEG: Search for a very long, nonsensical string",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 3,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Search with only spaces in the query",
+          "name": "NEG: Search with only spaces in the query",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 2,
+          "screenshot": null
+        }
+      ],
+      "flowResults": [],
+      "summary": {
+        "total": 8,
+        "passed": 0,
+        "failed": 8,
+        "duration": 19
+      }
+    },
+    {
+      "id": "run-9d0e62d0-5b21-4f9c-ac1f-8dce59afd924",
+      "timestamp": "2026-07-10T07:11:52.786Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [
+        {
+          "testId": "E2E: Perform a basic search",
+          "name": "E2E: Perform a basic search",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 2,
+          "screenshot": null
+        },
+        {
+          "testId": "E2E: Navigate to Images and perform a search",
+          "name": "E2E: Navigate to Images and perform a search",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 3,
+          "screenshot": null
+        },
+        {
+          "testId": "E2E: Change language and perform a search",
+          "name": "E2E: Change language and perform a search",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 2,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search with special characters",
+          "name": "POS: Search with special characters",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 6,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Search with a long query",
+          "name": "POS: Search with a long query",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 3,
+          "screenshot": null
+        },
+        {
+          "testId": "POS: Use 'I'm Feeling Lucky' button",
+          "name": "POS: Use 'I'm Feeling Lucky' button",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 3,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Submit empty search query",
+          "name": "NEG: Submit empty search query",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 3,
+          "screenshot": null
+        },
+        {
+          "testId": "NEG: Search for an extremely obscure term",
+          "name": "NEG: Search for an extremely obscure term",
+          "passed": false,
+          "error": "Error: browserType.launch: Executable doesn't exist at E:\\QA-Genie\\backend\\node_modules\\.pnpm\\playwright-core@1.61.0\\node_modules\\playwright-core\\.local-browsers\\chromium_headless_shell-1228\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+          "duration": 3,
+          "screenshot": null
+        }
+      ],
+      "flowResults": [],
+      "summary": {
+        "total": 8,
+        "passed": 0,
+        "failed": 8,
+        "duration": 25
+      }
+    },
+    {
+      "id": "run-d2d62a0b-3ff5-49ba-9623-2a91aa29a660",
+      "timestamp": "2026-07-10T07:04:07.508Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-bbf01885-39a7-4fd1-916b-79bd3d790015",
+      "timestamp": "2026-07-10T06:58:05.732Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-f00fe226-461e-4eb0-8f6b-f8d4df1ec036",
+      "timestamp": "2026-07-07T07:05:28.346Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-cfd07773-dc30-4813-b8af-46ab3d5c69a7",
+      "timestamp": "2026-07-07T06:51:12.540Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-5d688d6e-8b64-4c6d-819d-62e4573dee35",
+      "timestamp": "2026-07-07T06:38:22.795Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-64962f76-2a8d-4b0f-ae8f-ed925be9ac0e",
+      "timestamp": "2026-07-07T05:58:21.975Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-ed3d6154-2484-4774-9892-b133877f3904",
+      "timestamp": "2026-07-07T05:52:51.927Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-fdce3916-bb2a-4539-8a6c-ae37cbb1f1a9",
+      "timestamp": "2026-07-07T05:42:15.724Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-f3a8eebd-680b-4b63-9f54-fd94bae1a3ed",
+      "timestamp": "2026-07-07T04:56:32.886Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-577767ca-2651-4469-91b9-6750455a8666",
+      "timestamp": "2026-07-07T04:47:38.721Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-ca683280-dc88-4caf-99e4-0af744c4bd8b",
+      "timestamp": "2026-07-07T04:46:34.385Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-47eb860f-6d67-4ae6-88d6-ce48f2361650",
+      "timestamp": "2026-07-07T04:16:33.875Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-d1d83cfd-560a-40d0-8fff-37a682921eea",
+      "timestamp": "2026-07-07T04:11:59.936Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-c7f1135f-c306-49e1-8c6e-51d5c8beaf21",
+      "timestamp": "2026-07-06T10:58:51.188Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
+      "id": "run-d5185518-e88f-46d7-940d-46763f6b5ff9",
+      "timestamp": "2026-07-06T10:43:59.888Z",
+      "triggeredBy": "url-scan",
+      "urlScanResults": [],
+      "flowResults": [],
+      "summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "duration": 0
+      }
+    },
+    {
       "id": "run-2b69adff-2775-4138-92a0-7919b9dae19e",
       "timestamp": "2026-05-08T05:01:56.431Z",
       "triggeredBy": "url-scan",

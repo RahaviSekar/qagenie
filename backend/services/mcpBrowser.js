@@ -1,6 +1,30 @@
 const { chromium } = require("playwright-core");
 const { resolveNavigationTarget } = require("./flowBaseUrl");
 
+const isProduction = process.env.NODE_ENV === "production";
+
+async function getExecutablePath() {
+  if (!isProduction) return undefined; // use local playwright chromium in dev
+  const chromiumMin = require("@sparticuz/chromium-min");
+  return chromiumMin.executablePath(
+    process.env.SPARTICUZ_CHROMIUM_URL ||
+    "https://github.com/Sparticuz/chromium/releases/download/v124.0.0/chromium-v124.0.0-pack.tar"
+  );
+}
+
+function getLaunchArgs() {
+  const base = [
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+  ];
+  if (isProduction) {
+    const chromiumMin = require("@sparticuz/chromium-min");
+    return [...(chromiumMin.args || []), ...base];
+  }
+  return base;
+}
+
 class MCPBrowser {
   constructor() {
     this.browser = null;
@@ -10,23 +34,14 @@ class MCPBrowser {
 
   async launch() {
     if (this.browser && this.page) return;
-    const headless =
-      String(process.env.MCP_HEADLESS || "true").toLowerCase() !== "false";
-    const chromiumMin = require("@sparticuz/chromium-min");
-    const executablePath =
-      process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-      (await chromiumMin.executablePath(
-        process.env.SPARTICUZ_CHROMIUM_URL ||
-          "https://github.com/Sparticuz/chromium/releases/download/v131.0.0/chromium-v131.0.0-pack.tar",
-      ));
+    const headless = String(process.env.MCP_HEADLESS || "true").toLowerCase() !== "false";
+    const executablePath = await getExecutablePath();
+    const args = getLaunchArgs();
+
     this.browser = await chromium.launch({
       headless,
       executablePath,
-      args: [
-        "--no-sandbox",
-        "--disable-setuid-sandbox",
-        "--disable-dev-shm-usage",
-      ],
+      args,
     });
     this.context = await this.browser.newContext({
       viewport: { width: 1440, height: 900 },
@@ -37,7 +52,12 @@ class MCPBrowser {
   }
 
   async ensurePage() {
-    if (!this.page) await this.launch();
+    const pageClosed = this.page && typeof this.page.isClosed === "function" && this.page.isClosed();
+    const browserDead = this.browser && typeof this.browser.isConnected === "function" && !this.browser.isConnected();
+    if (!this.page || pageClosed || !this.context || !this.browser || browserDead) {
+      await this.close();
+      await this.launch();
+    }
     return this.page;
   }
 
@@ -72,12 +92,8 @@ class MCPBrowser {
     const page = await this.ensurePage();
     const q = String(description || "").trim();
     if (!q) throw new Error("click description is required");
-    // Extract core text by removing common suffixes
     const core = q.replace(/\s+(button|link|icon)$/i, "");
-    const roleRegex = new RegExp(
-      core.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-      "i",
-    );
+    const roleRegex = new RegExp(core.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
 
     const candidates = [
       () => page.getByRole("button", { name: roleRegex }).first(),
@@ -85,9 +101,8 @@ class MCPBrowser {
       () => page.locator(`button:has-text("${core}")`).first(),
       () => page.locator(`a:has-text("${core}")`).first(),
       () => page.getByText(core, { exact: false }).first(),
-      () => page.getByAltText(roleRegex).first(), // for icons
-      () => page.getByTitle(roleRegex).first(), // for tooltips
-      // Also try the full description
+      () => page.getByAltText(roleRegex).first(),
+      () => page.getByTitle(roleRegex).first(),
       () => page.getByText(q, { exact: false }).first(),
     ];
 
@@ -149,8 +164,7 @@ class MCPBrowser {
 
     return {
       success: false,
-      error:
-        (lastError && lastError.message) || `Could not fill field: ${field}`,
+      error: (lastError && lastError.message) || `Could not fill field: ${field}`,
       screenshot: await this.screenshot(),
     };
   }
