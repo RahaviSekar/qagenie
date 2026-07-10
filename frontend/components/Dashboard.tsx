@@ -54,6 +54,40 @@ type FlowRunReportShape = {
   cases: FlowRunCaseRow[];
 };
 
+function formatScanReportText(
+  url: string,
+  scope: string[],
+  combined: { case: { id?: string; name?: string; steps?: string[]; assertion?: string }; result?: { name?: string; passed: boolean; error?: string } }[]
+) {
+  const passedCount = combined.filter((c) => c.result?.passed).length;
+  const failedCount = combined.filter((c) => c.result && !c.result.passed).length;
+  const pendingCount = combined.length - passedCount - failedCount;
+  const overall =
+    failedCount > 0 ? "FAILED" : pendingCount > 0 || passedCount === 0 ? "INCOMPLETE" : "PASSED";
+  const lines: string[] = [];
+  lines.push(`QA Genie — URL Scan Report`);
+  lines.push(`URL: ${url}`);
+  lines.push(`Scope: ${scope.join(", ")}`);
+  lines.push(`Overall: ${overall}`);
+  lines.push(`Checks: ${combined.length} total (${passedCount} passed, ${failedCount} failed, ${pendingCount} pending)`);
+  lines.push("");
+  lines.push("Per-check results");
+  for (const { case: tc, result } of combined) {
+    const status = result ? (result.passed ? "PASS" : "FAIL") : "PENDING";
+    lines.push(`[${status}] ${tc.id ? tc.id + " · " : ""}${tc.name || "Untitled case"}`);
+    if (tc.steps?.length) {
+      for (const s of tc.steps) lines.push(`  - ${s}`);
+    }
+    if (result && !result.passed && result.error) {
+      lines.push(`  What went wrong: ${result.error.replace(/\s+/g, " ").trim()}`);
+    }
+    lines.push("");
+  }
+  lines.push("---");
+  lines.push("Use the FAIL lines above when filing a bug.");
+  return lines.join("\n");
+}
+
 function formatBugReportText(
   flowName: string,
   report: FlowRunReportShape,
@@ -148,6 +182,8 @@ type RunRow = {
   summary?: { passed?: number; failed?: number; total?: number };
 };
 
+const BACKEND = process.env.NEXT_PUBLIC_API_URL ?? "";
+
 const scopes = [
   { id: "navigation", label: "Navigation" },
   { id: "forms", label: "Forms" },
@@ -201,7 +237,7 @@ export function Dashboard() {
   }, []);
 
   useEffect(() => {
-    const es = new EventSource("/api/stream");
+    const es = new EventSource(`${BACKEND}/api/stream`);
     es.onmessage = (e) => {
       try {
         const d = JSON.parse(e.data) as LogLine;
@@ -470,9 +506,10 @@ function ScanPanel({ appendLog }: { appendLog: (l: LogLine) => void }) {
   const [url, setUrl] = useState("");
   const [scope, setScope] = useState<string[]>(scopes.map((s) => s.id));
   const [busy, setBusy] = useState(false);
-  const [cases, setCases] = useState<unknown[] | null>(null);
-  const [results, setResults] = useState<unknown[] | null>(null);
+  const [cases, setCases] = useState<{ id?: string; name?: string; steps?: string[]; assertion?: string }[] | null>(null);
+  const [results, setResults] = useState<{ name?: string; passed: boolean; error?: string }[] | null>(null);
   const [warn, setWarn] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<number | null>(null);
 
   const toggle = (id: string) => {
     setScope((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -487,10 +524,11 @@ function ScanPanel({ appendLog }: { appendLog: (l: LogLine) => void }) {
     setCases(null);
     setResults(null);
     setWarn(null);
+    setExpanded(null);
     appendLog({ message: "Starting URL scan…", level: "step" });
     try {
       const data = await api<{
-        testCases: unknown[];
+        testCases: { id?: string; name?: string; steps?: string[]; assertion?: string }[];
         results: { name?: string; passed: boolean; error?: string }[];
         aiWarning?: string | null;
         aiSource?: string;
@@ -507,6 +545,40 @@ function ScanPanel({ appendLog }: { appendLog: (l: LogLine) => void }) {
     } finally {
       setBusy(false);
     }
+  };
+
+  // Merge cases with their results — match by name first, fall back to index
+  const combined =
+    cases?.map((tc, i) => {
+      const result =
+        results?.find((r) => r.name && tc.name && r.name === tc.name) ?? results?.[i];
+      return { case: tc, result };
+    }) ?? null;
+
+  const passedCount = combined?.filter((c) => c.result?.passed).length ?? 0;
+  const failedCount = combined?.filter((c) => c.result && !c.result.passed).length ?? 0;
+  const pendingCount = (combined?.length ?? 0) - passedCount - failedCount;
+
+  const copyReport = async () => {
+    if (!combined) return;
+    const text = formatScanReportText(url.trim(), scope, combined);
+    try {
+      await navigator.clipboard.writeText(text);
+      appendLog({ message: "Scan report copied — paste into your bug tracker or email.", level: "success" });
+    } catch {
+      appendLog({ message: "Could not copy to clipboard from this page.", level: "error" });
+    }
+  };
+
+  const downloadReport = () => {
+    if (!combined) return;
+    const text = formatScanReportText(url.trim(), scope, combined);
+    const blob = new Blob([text], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `qa-genie-scan-report-${Date.now()}.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
   };
 
   return (
@@ -555,75 +627,149 @@ function ScanPanel({ appendLog }: { appendLog: (l: LogLine) => void }) {
       </Card>
 
       <Card className="lg:col-span-3">
-        <h2 className="text-lg font-semibold text-white">Results</h2>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-white">Results</h2>
+            {combined && combined.length > 0 && (
+              <p className="mt-1 text-xs text-slate-400">
+                <span className="text-emerald-400/90">{passedCount} passed</span>
+                <span className="text-slate-600"> · </span>
+                <span className="text-rose-400/90">{failedCount} failed</span>
+                <span className="text-slate-600"> · </span>
+                <span className="text-slate-400/90">{pendingCount} pending</span>
+                <span className="text-slate-600"> · </span>
+                {combined.length} checks total
+              </p>
+            )}
+          </div>
+          {combined && combined.length > 0 && (
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
+                onClick={() => void copyReport()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10"
+              >
+                <Copy className="h-3.5 w-3.5" />
+                Copy
+              </button>
+              <button
+                type="button"
+                onClick={downloadReport}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3 py-2 text-xs font-medium text-indigo-200 hover:bg-indigo-500/20"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download report
+              </button>
+            </div>
+          )}
+        </div>
+
         {warn && (
           <p className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-100">{warn}</p>
         )}
-        {!cases && !busy && <p className="mt-4 text-sm text-slate-500">Run a scan to see generated cases and pass/fail.</p>}
+        {!combined && !busy && <p className="mt-4 text-sm text-slate-500">Run a scan to see generated cases and pass/fail.</p>}
         {busy && (
           <div className="mt-8 flex flex-col items-center gap-3 text-slate-500">
             <Loader2 className="h-8 w-8 animate-spin text-indigo-400" />
             <p className="text-sm">Exploring site (MCP) → generating Playwright suite → running E2E…</p>
           </div>
         )}
-        {cases && (
-          <div className="mt-4 max-h-[420px] space-y-3 overflow-y-auto pr-1">
-            {cases.map((c, i) => {
-              const tc = c as { id?: string; name?: string; steps?: string[]; assertion?: string };
+
+        {combined && (
+          <div className="mt-4 max-h-[520px] space-y-2 overflow-y-auto pr-1">
+            {combined.map(({ case: tc, result }, i) => {
+              const isOpen = expanded === i;
+              const status = result ? (result.passed ? "pass" : "fail") : "pending";
               return (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.03 }}
-                  className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-4"
+                  transition={{ delay: i * 0.02 }}
+                  className={clsx(
+                    "rounded-xl border bg-white/[0.03] transition",
+                    status === "pass" && "border-emerald-500/20",
+                    status === "fail" && "border-rose-500/25",
+                    status === "pending" && "border-white/[0.06]"
+                  )}
                 >
-                  <div className="font-medium text-slate-200">
-                    {tc.id} · {tc.name}
-                  </div>
-                  <ul className="mt-2 list-inside list-disc text-xs text-slate-500">
-                    {(tc.steps || []).slice(0, 5).map((s, j) => (
-                      <li key={j}>{s}</li>
-                    ))}
-                  </ul>
+                  <button
+                    type="button"
+                    onClick={() => setExpanded(isOpen ? null : i)}
+                    className="flex w-full items-center justify-between gap-3 p-4 text-left"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="font-medium text-slate-200">
+                        {tc.id ? `${tc.id} · ` : ""}
+                        {tc.name}
+                      </div>
+                      {!isOpen && (
+                        <div className="mt-1 line-clamp-1 text-xs text-slate-500">
+                          {(tc.steps || []).join(" · ")}
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex shrink-0 items-center gap-3">
+                      {status === "pass" && (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400">
+                          <CheckCircle2 className="h-3.5 w-3.5" /> Pass
+                        </span>
+                      )}
+                      {status === "fail" && (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-rose-400">
+                          <XCircle className="h-3.5 w-3.5" /> Fail
+                        </span>
+                      )}
+                      {status === "pending" && (
+                        <span className="text-xs text-slate-600">—</span>
+                      )}
+                      <ChevronRight className={clsx("h-4 w-4 text-slate-500 transition-transform", isOpen && "rotate-90")} />
+                    </div>
+                  </button>
+
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-t border-white/[0.06] px-4 py-3">
+                          {(tc.steps?.length ?? 0) > 0 && (
+                            <>
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Steps</p>
+                              <ol className="mt-1.5 list-decimal space-y-1 pl-4 text-xs text-slate-400">
+                                {tc.steps!.map((s, j) => (
+                                  <li key={j}>{s}</li>
+                                ))}
+                              </ol>
+                            </>
+                          )}
+                          {tc.assertion && (
+                            <div className="mt-3">
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Assertion</p>
+                              <p className="mt-1 text-xs text-slate-400">{tc.assertion}</p>
+                            </div>
+                          )}
+                          {result && !result.passed && result.error && (
+                            <div className="mt-3 rounded-lg border border-rose-500/25 bg-rose-950/20 px-3 py-2">
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-rose-300/80">
+                                What went wrong
+                              </p>
+                              <p className="mt-1 font-mono text-[11px] leading-relaxed text-rose-200/90 break-words">
+                                {result.error}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </motion.div>
               );
             })}
-          </div>
-        )}
-        {results && results.length > 0 && (
-          <div className="mt-6 overflow-x-auto rounded-xl border border-white/[0.06]">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-white/10 text-slate-500">
-                <tr>
-                  <th className="p-3 font-medium">Test</th>
-                  <th className="p-3 font-medium">Result</th>
-                  <th className="p-3 font-medium">Detail</th>
-                </tr>
-              </thead>
-              <tbody>
-                {results.map((r, i) => {
-                  const row = r as { name?: string; passed: boolean; error?: string };
-                  return (
-                    <tr key={i} className="border-b border-white/[0.04] last:border-0">
-                      <td className="p-3 text-slate-300">{row.name}</td>
-                      <td className="p-3">
-                        {row.passed ? (
-                          <span className="inline-flex items-center gap-1 text-emerald-400">
-                            <CheckCircle2 className="h-3.5 w-3.5" /> Pass
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-rose-400">
-                            <XCircle className="h-3.5 w-3.5" /> Fail
-                          </span>
-                        )}
-                      </td>
-                      <td className="max-w-xs truncate p-3 text-slate-500">{row.error || "—"}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
           </div>
         )}
       </Card>
@@ -1430,3 +1576,4 @@ function Card({ children, className }: { children: React.ReactNode; className?: 
     </motion.div>
   );
 }
+
